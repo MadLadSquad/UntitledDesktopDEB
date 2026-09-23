@@ -2,7 +2,7 @@
 
 download_package() {
 	cd $1 || exit
-	wget "https://rpms.madladsquad.com/RPMS/x86_64/${1%/}-$2-1.x86_64.rpm" || exit
+	wget --user-agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36" "https://rpms.madladsquad.com/RPMS/x86_64/${1%/}-$2-1.x86_64.rpm" || exit
 	fpm -s rpm -t deb --no-auto-depends ${*:3} --after-install ./after-install.sh --before-remove ./after-remove.sh --maintainer "MadLadSquad <contact@madladsquad.com>" "${1%/}-$2-1.x86_64.rpm"
 	cd .. || exit
 }
